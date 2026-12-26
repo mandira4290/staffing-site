@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <h1><span>Connecting <em>talent.</em></span><span>Delivering <em>technology.</em></span></h1>
+    <p>We help companies hire the right people and build reliable IT solutions.</p>
+    <a class="btn accent" href="#services">Explore Our Services</a> <a class="btn line" href="/contact">Get in Touch</a>
+  </div>
+</section>
+<section class="dark statement">
+  <p class="wrap words">Great businesses need two things: people who can do the work and technology that helps them do it well. We bring both together under one roof.</p>
+</section>
+<section class="wrap split reveal">
+  <img src="/images/staffing.jpg" alt="Recruiter shaking hands with a candidate" loading="lazy">
+  <div><h2>Hiring made <em>personal</em></h2><p>We understand your role, screen candidates against it and coordinate interviews through to onboarding.</p><a class="btn" href="/services/staffing">Explore staffing</a></div>
+</section>
+<section class="hscroll" id="services">
+  <div class="pin">
+    <h2 class="wrap">What we <em>do</em></h2>
+    <div class="track">
+      <% [['Permanent Staffing','Long-term hires matched to your role.','staffing'],['Contract Staffing','Skilled people for a defined period.','staffing'],['Executive Search','Focused hiring for leadership roles.','staffing'],['Recruitment Outsourcing','We run your hiring process with you.','staffing'],['Web and App Development','Sites and applications built around your work.','it'],['Cloud and Database','Reliable infrastructure and data.','it'],['UI/UX Design','Interfaces people find easy to use.','it'],['Support and Testing','Keep your software working well.','it']].forEach(([t, d, u]) => { %>
+      <a class="panel" href="/services/<%= u %>"><h3><%= t %></h3><p><%= d %></p><span>View service</span></a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<section class="ribbons" aria-hidden="true">
+  <% [industries, [...industries].reverse()].forEach(row => { %>
+  <div class="ribbon"><div><% [...row, ...row].forEach(([t]) => { %><span><%= t %></span><% }) %></div></div>
+  <% }) %>
+</section>
+<section class="center"><h2>Industries we <em>serve</em></h2>
+  <div class="flow"><% industries.forEach(([t, d]) => { %><article><h3><%= t %></h3><p><%= d %></p></article><% }) %></div>
+</section>
+<section class="cream"><div class="wrap"><h2>Why <em>choose us</em></h2>
+  <div class="rows"><% reasons.forEach(([t, d]) => { %><div class="row reveal"><h3><%= t %></h3><p><%= d %></p></div><% }) %></div>
+</div></section>
+<section class="wrap"><h2>How we <em>work</em></h2>
+  <div class="steps"><% steps.forEach(([t, d], i) => { %><div class="step reveal" style="top:<%= 110 + i * 24 %>px"><b><%= i + 1 %></b><h3><%= t %></h3><p><%= d %></p></div><% }) %></div>
+</section>
+<section class="dark cta">
+  <div class="wrap"><h2>Let’s build your <em>next team.</em></h2><a class="btn accent" href="/contact">Send an enquiry</a>
+    <a class="badge" href="/contact" aria-label="Get in touch">
+      <svg viewBox="0 0 120 120"><path id="c" d="M60 14a46 46 0 1 1-.1 0" fill="none"/><text><textPath href="#c" textLength="286">GET IN TOUCH • GET IN TOUCH •</textPath></text></svg>↗</a>
+  </div>
+</section>
+<%- include('partials/footer') %>
